@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>𝑵𝑬𝑴𝑶𝑿 𝑨𝑺𝑻𝑶𝑹𝑬 🥷✅</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #0b0c10;
+            --card-bg: #1f2833;
+            --primary: #45f3ff;
+            --accent: #00ff88;
+            --text-color: #c5c6c7;
+            --white: #ffffff;
+            --danger: #ff3333;
+            --warning: #ffaa00;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-color); padding-bottom: 70px; }
+
+        header {
+            background: linear-gradient(135deg, #1f2833, #0b0c10);
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--primary);
+            box-shadow: 0 4px 15px rgba(69, 243, 255, 0.2);
+        }
+        header h1 { color: var(--white); font-size: 24px; font-weight: 900; text-shadow: 0 0 10px var(--primary); }
+        header p { font-size: 13px; color: var(--primary); margin-top: 5px; }
+
+        .container { max-width: 600px; margin: 20px auto; padding: 0 15px; }
+
+        .user-status-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(69, 243, 255, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .user-info h3 { color: var(--white); font-size: 16px; }
+        .user-info p { font-size: 12px; color: #888; }
+        .user-balance { background: rgba(0, 255, 136, 0.1); border: 1px solid var(--accent); padding: 8px 15px; border-radius: 20px; color: var(--accent); font-weight: bold; font-size: 15px; }
+
+        .page { display: none; }
+        .page.active { display: block; }
+        h2.section-title { color: var(--white); font-size: 18px; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+
+        /* المنتجات */
+        .products-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .product-card { background: var(--card-bg); border-radius: 12px; padding: 15px; text-align: center; border: 1px solid rgba(255, 255, 255, 0.05); display: flex; flex-direction: column; justify-content: space-between; }
+        .product-icon { font-size: 35px; color: var(--primary); margin-bottom: 10px; }
+        .product-name { color: var(--white); font-size: 14px; font-weight: bold; margin-bottom: 5px; }
+        .product-desc { font-size: 11px; color: #8a8d91; margin-bottom: 12px; height: 32px; overflow: hidden; }
+        .product-price { color: var(--accent); font-weight: bold; font-size: 14px; margin-bottom: 10px; }
+
+        .btn { background: linear-gradient(90deg, #45f3ff, #00ff88); color: #000; border: none; padding: 8px 12px; border-radius: 6px; font-weight: bold; cursor: pointer; width: 100%; font-size: 13px; }
+        .btn-secondary { background: #2c3b4e; color: var(--white); }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-success { background: var(--accent); color: black; }
+
+        .charge-option { background: var(--card-bg); border-radius: 10px; padding: 15px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; border: 1px solid rgba(255, 255, 255, 0.05); }
+        .charge-details h4 { color: var(--white); font-size: 15px; }
+        .charge-details p { font-size: 12px; color: var(--primary); }
+
+        /* لوحة التحكم والطلبات */
+        .order-item { background: #1a222d; border-radius: 10px; padding: 15px; margin-bottom: 15px; border-right: 4px solid var(--warning); }
+        .order-item.success { border-right-color: var(--accent); }
+        .order-item h4 { color: var(--white); margin-bottom: 5px; font-size: 14px; }
+        .order-item p { font-size: 12px; margin-bottom: 4px; }
+        .order-actions { display: flex; gap: 10px; margin-top: 10px; }
+        .order-actions .btn { padding: 5px; font-size: 12px; }
+        .screenshot-preview { max-width: 100%; max-height: 150px; margin-top: 8px; border-radius: 6px; border: 1px dashed var(--primary); }
+
+        /* النوافذ المنبثقة */
+        .modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.8); z-index: 1000; align-items: center; justify-content: center; padding: 20px; }
+        .modal-content { background: var(--card-bg); border: 1px solid var(--primary); border-radius: 15px; padding: 20px; width: 100%; max-width: 450px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-size: 13px; color: var(--white); }
+        .form-control { width: 100%; background: #0b0c10; border: 1px solid #2c3b4e; padding: 10px; color: var(--white); border-radius: 6px; font-size: 14px; }
+
+        .alert-box { padding: 12px; border-radius: 6px; margin-bottom: 15px; font-size: 13px; display: none; }
+        .alert-success { background: rgba(0, 255, 136, 0.15); color: var(--accent); border: 1px solid var(--accent); }
+        .alert-danger { background: rgba(255, 51, 51, 0.15); color: var(--danger); border: 1px solid var(--danger); }
+
+        .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #151c24; display: flex; justify-content: space-around; padding: 8px 0; border-top: 1px solid #2c3b4e; z-index: 999; }
+        .nav-item { color: #8a8d91; text-background: none; border: none; background: none; font-size: 11px; cursor: pointer; flex: 1; text-align: center; }
+        .nav-item i { font-size: 18px; display: block; margin-bottom: 2px; }
+        .nav-item.active { color: var(--primary); }
+
+        .info-block { background: var(--card-bg); border-radius: 12px; padding: 20px; font-size: 14px; border: 1px solid rgba(255,255,255,0.05); }
+        .info-block h3 { color: var(--white); margin-bottom: 10px; }
+        .info-block hr { border: 0; border-top: 1px solid #2c3b4e; margin: 15px 0; }
+        
+        /* التنبيه باللوحة العلوية للادمن */
+        .admin-badge { background: red; color: white; padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: bold; display: none;}
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>𝑵𝑬𝑴𝑶𝑿 𝑨𝑺𝑻𝑶𝑹𝑬 🥷✅</h1>
+        <p>نظام شحن تلقائي مدمج مع لوحة تحكم الإدارة ⚡</p>
+    </header>
+
+    <div class="container">
+        
+        <!-- الحساب الحالي -->
+        <div class="user-status-card">
+            <div class="user-info">
+                <h3><span id="display-username">👤 العميل: nemooxx_guest</span> <span id="admin-badge" class="admin-badge">ADMIN</span></h3>
+                <p id="display-role">نوع الحساب: حساب ضيف</p>
+            </div>
+            <div class="user-balance"><span id="display-balance">150</span> نقطة</div>
+        </div>
+
+        <div id="alert-container" class="alert-box"></div>
+
+        <!-- ================= صفحة المتجر ================= -->
+        <div id="page-store" class="page active">
+            <h2 class="section-title"><i class="fa-solid fa-bolt" style="color:var(--primary)"></i> الخدمات المتاحة</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-icon"><i class="fa-solid fa-gem"></i></div>
+                    <div class="product-name">100 جوهرة ✅</div>
+                    <div class="product-desc">شحن جواهر فري فاير تلقائي بالـ ID</div>
+                    <div class="product-price">100 نقطة</div>
+                    <button class="btn" onclick="openGemsModal('100 جوهرة ✅', 100)">شراء الآن 🛒</button>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon"><i class="fa-solid fa-gem" style="color: var(--accent);"></i></div>
+                    <div class="product-name">200 جوهرة ✅</div>
+                    <div class="product-desc">شحن جواهر فري فاير تلقائي بالـ ID</div>
+                    <div class="product-price">200 نقطة</div>
+                    <button class="btn" onclick="openGemsModal('200 جوهرة ✅', 200)">شراء الآن 🛒</button>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon"><i class="fa-solid fa-ticket"></i></div>
+                    <div class="product-name">كود 100 جوهرة 💎</div>
+                    <div class="product-desc">تسليم فوري لكود شحن فري فاير جاهز</div>
+                    <div class="product-price">100 نقطة</div>
+                    <button class="btn" onclick="openCodeModal('كود 100 جوهرة 💎', 100)">شراء الكود 🔑</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= صفحة شحن الرصيد ================= -->
+        <div id="page-charge" class="page">
+            <h2 class="section-title"><i class="fa-solid fa-credit-card"></i> شحن المحفظة</h2>
+            <div class="charge-option">
+                <div class="charge-details"><h4>💳 50 نقطة</h4><p>التكلفة: 2,000 ج.س</p></div>
+                <button class="btn btn-charge" onclick="openDepositModal(50, '2,000 ج.س')">شحن 📥</button>
+            </div>
+            <div class="charge-option">
+                <div class="charge-details"><h4>💳 100 نقطة</h4><p>التكلفة: 4,000 ج.س</p></div>
+                <button class="btn btn-charge" onclick="openDepositModal(100, '4,000 ج.س')">شحن 📥</button>
+            </div>
+        </div>
+
+        <!-- ================= صفحة حسابي والأدوات ================= -->
+        <div id="page-profile" class="page">
+            <h2 class="section-title"><i class="fa-solid fa-user"></i> إدارة الحساب والأدوات</h2>
+            <div class="info-block">
+                <h3>🚪 الحساب</h3>
+                <button class="btn btn-secondary" onclick="openAccountModal()" style="margin-bottom:15px;">👤 تسجيل دخول أو حساب جديد</button>
+                
+                <hr>
+                <!-- الزر السري لفتح لوحة التحكم -->
+                <h3 style="color:var(--warning)">🛠️ قسم خاص بالإدارة</h3>
+                <p style="font-size:12px; margin-bottom:10px; color:#888;">هذا القسم يظهر للمشرفين فقط لإدارة طلبات الإيداع والشحن الفورية.</p>
+                <button class="btn" style="background: linear-gradient(90deg, #ffaa00, #ff3333); color:white;" onclick="accessAdminPanel()">🔓 الدخول للوحة التحكم (Admin)</button>
+            </div>
+        </div>
+
+        <!-- ================= لـوحـة الـتـحـكـم (ADMIN PANEL) ================= -->
+        <div id="page-admin" class="page">
+            <h2 class="section-title" style="color: var(--warning);"><i class="fa-solid fa-lock-open"></i> لوحة إدارة المتجر والطلبات</h2>
+            
+            <div class="info-block" style="margin-bottom: 15px; border-color: var(--warning);">
+                <p>مرحباً أيها المشرف. هنا تصلك طلبات المستخدمين الحية (شحن الألعاب، وإشعارات تحويل الأموال المحملة بصور الإيصالات).</p>
+            </div>
+
+            <h3 style="color: var(--white); margin-bottom: 10px;">📥 الطلبات الواردة والمعلقة (<span id="orders-count">0</span>):</h3>
+            <div id="admin-orders-list">
+                <!-- الطلبات ستظهر هنا ديناميكياً عبر الجافا سكريبت -->
+                <p style="color:#666; text-align:center; padding:20px;">لا توجد طلبات معلقة حالياً...</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- شريط التنقل السفلي -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="switchPage('store', this)"><i class="fa-solid fa-shop"></i>المتجر</button>
+        <button class="nav-item" onclick="switchPage('charge', this)"><i class="fa-solid fa-wallet"></i>الشحن</button>
+        <button class="nav-item" onclick="switchPage('profile', this)"><i class="fa-solid fa-user-gear"></i>حسابي</button>
+        <!-- هذا الزر يظهر بالأسفل فقط عندما يسجل الأدمن دخوله -->
+        <button class="nav-item" id="nav-admin-tab" onclick="switchPage('admin', this)" style="display:none; color:var(--warning);"><i class="fa-solid fa-gauge"></i>التحكم</button>
+    </nav>
+
+    <!-- النافذة المنبثقة لشحن الجواهر بالـ ID -->
+    <div id="gems-modal" class="modal">
+        <div class="modal-content">
+            <h3 class="form-group" style="color:white;" id="gems-modal-title">تأكيد طلب الشحن</h3>
+            <div class="form-group"><label>📱 أرسل ID اللعبة:</label><input type="text" id="gems-ff-id" class="form-control" placeholder="مثال: 48534320"></div>
+            <div class="form-group"><label>📛 اسم اللاعب في اللعبة:</label><input type="text" id="gems-ff-name" class="form-control" placeholder="مثال: NEMO_YT"></div>
+            <div class="modal-actions">
+                <button class="btn" onclick="confirmGemsPurchase()">تأكيد وإرسال للإدارة 🚀</button>
+                <button class="btn btn-secondary" onclick="closeModal('gems-modal')">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة رفع إشعار شحن المحفظة (صورة الإشعار) -->
+    <div id="deposit-modal" class="modal">
+        <div class="modal-content">
+            <h3 style="color:white; margin-bottom:10px;" id="deposit-modal-title">إرسال إشعار تحويل</h3>
+            <div class="form-group">
+                <label>📸 ارفع لقطة شاشة واضحة لإشعار التحويل (الرصيد):</label>
+                <input type="file" id="deposit-screenshot" class="form-control" accept="image/*" onchange="previewImage(this)">
+                <img id="spreview" class="screenshot-preview" style="display:none;">
+            </div>
+            <div class="modal-actions">
+                <button class="btn" onclick="confirmDepositRequest()">إرسال للإدارة للمراجعة 📤</button>
+                <button class="btn btn-secondary" onclick="closeModal('deposit-modal')">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة تسجيل الدخول / حساب جديد -->
+    <div id="account-modal" class="modal">
+        <div class="modal-content">
+            <h3 style="color:white; margin-bottom:15px;">إدارة الحسابات</h3>
+            <div class="form-group"><label>اسم المستخدم:</label><input type="text" id="acc-username" class="form-control" placeholder="Username"></div>
+            <div class="modal-actions">
+                <button class="btn" onclick="handleLogin()">دخول 🔐</button>
+                <button class="btn btn-secondary" onclick="closeModal('account-modal')">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // الـ داتا الحية المخزنة في المتصفح ومصفوفة الطلبات
+        let currentUser = {
+            username: localStorage.getItem('nemox_user') || 'nemooxx_guest',
+            role: localStorage.getItem('nemox_role') || 'حساب ضيف',
+            balance: parseInt(localStorage.getItem('nemox_balance')) || 150,
+            isAdmin: localStorage.getItem('nemox_is_admin') === 'true' ? true : false
+        };
+
+        // استدعاء قائمة الطلبات الحالية المحفوظة أو مصفوفة فارغة
+        let ordersList = JSON.parse(localStorage.getItem('nemox_orders')) || [];
+        let temporaryImgData = ""; // لحفظ مسار صورة الإشعار مؤقتاً
+        let currentOrderData = {};
+
+        function updateUI() {
+            document.getElementById('display-username').innerText = `👤 العميل: ${currentUser.username}`;
+            document.getElementById('display-role').innerText = `نوع الحساب: ${currentUser.role}`;
+            document.getElementById('display-balance').innerText = currentUser.balance;
+            
+            // تفعيل ميزات الأدمن إن كان مسجلاً
+            if(currentUser.isAdmin) {
+                document.getElementById('admin-badge').style.display = 'inline-block';
+                document.getElementById('nav-admin-tab').style.display = 'block';
+            } else {
+                document.getElementById('admin-badge').style.display = 'none';
+                document.getElementById('nav-admin-tab').style.display = 'none';
+            }
+
+            localStorage.setItem('nemox_user', currentUser.username);
+            localStorage.setItem('nemox_role', currentUser.role);
+            localStorage.setItem('nemox_balance', currentUser.balance);
+            localStorage.setItem('nemox_is_admin', currentUser.isAdmin);
+            localStorage.setItem('nemox_orders', JSON.stringify(ordersList));
+
+            renderAdminOrders();
+        }
+
+        function switchPage(pageId, element) {
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            document.getElementById(`page-${pageId}`).classList.add('active');
+            element.classList.add('active');
+        }
+
+        function showAlert(msg, type='success') {
+            const alertBox = document.getElementById('alert-container');
+            alertBox.innerText = msg;
+            alertBox.className = `alert-box alert-${type}`;
+            alertBox.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(() => { alertBox.style.display = 'none'; }, 5000);
+        }
+
+        function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+        // فتح نافذة الأدمن برقم سري محاكي للبوت
+        function accessAdminPanel() {
+            if(currentUser.isAdmin) {
+                switchPage('admin', document.getElementById('nav-admin-tab'));
+                return;
+            }
+            let password = prompt("⚠️ يرجى إدخال الكود السري الخاص بالإدارة (الباسورد الافتراضي هو admin123):");
+            if(password === "admin123") {
+                currentUser.isAdmin = true;
+                currentUser.role = "المالك / المطور 🥷";
+                updateUI();
+                showAlert("🔓 مرحباً بك يا كينج! تم تفعيل لوحة التحكم بنجاح، ستجدها في شريط التنقل السفلي.");
+                switchPage('admin', document.getElementById('nav-admin-tab'));
+            } else if (password !== null) {
+                alert("❌ الكود السري خاطئ! لست مخولاً بالدخول هنا.");
+            }
+        }
+
+        // تحويل صورة الإشعار لـ Base64 لحفظها بالمتصفح
+        function previewImage(input) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    temporaryImgData = e.target.result;
+                    document.getElementById('spreview').src = temporaryImgData;
+                    document.getElementById('spreview').style.display = 'block';
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // طلب شحن الجواهر بالـ ID (إرسال للوحة الإدارة)
+        function openGemsModal(name, price) {
+            currentOrderData = { name: name, price: price, type: 'gems' };
+            document.getElementById('gems-modal-title').innerText = `طلب شحن: ${name} (${price} نقطة)`;
+            document.getElementById('gems-modal').style.display = 'flex';
+        }
+
+        function confirmGemsPurchase() {
+            const id = document.getElementById('gems-ff-id').value.trim();
+            const name = document.getElementById('gems-ff-name').value.trim();
+
+            if(!id || !name) { alert("❌ يرجى ملء الحقول!"); return; }
+
+            if(currentUser.balance < currentOrderData.price) {
+                showAlert("❌ نقاطك الحالية غير كافية، اذهب لشحن رصيدك أولاً!", "danger");
+                closeModal('gems-modal');
+                return;
+            }
+
+            // سحب النقاط مؤقتاً وتعليق الطلب في لوحة الأدمن
+            currentUser.balance -= currentOrderData.price;
+            
+            let newOrder = {
+                id: Date.now(),
+                user: currentUser.username,
+                product: currentOrderData.name,
+                details: `ID اللعبة: ${id} | الاسم: ${name}`,
+                price: currentOrderData.price,
+                type: 'شحن ألعاب 🎮',
+                status: 'معلق ⏳',
+                image: ''
+            };
+
+            ordersList.push(newOrder);
+            updateUI();
+            closeModal('gems-modal');
+            showAlert("🚀 تم إرسال طلب الشحن بنجاح! الطلب الآن قيد المراجعة في لوحة تحكم الإدارة.");
+        }
+
+        // طلب شحن المحفظة (إرسال صورة الإشعار للآدمن)
+        function openDepositModal(points, cost) {
+            currentOrderData = { points: points, cost: cost };
+            document.getElementById('deposit-modal-title').innerText = `شحن ${points} نقطة بقيمة (${cost})`;
+            document.getElementById('deposit-modal').style.display = 'flex';
+            document.getElementById('spreview').style.display = 'none';
+            temporaryImgData = "";
+        }
+
+        function confirmDepositRequest() {
+            if(!temporaryImgData) { alert("❌ يرجى رفع صورة إشعار التحويل أولاً!"); return; }
+
+            let newOrder = {
+                id: Date.now(),
+                user: currentUser.username,
+                product: `شحن +${currentOrderData.points} نقطة`,
+                details: `تكلفة الباقة المتفق عليها: ${currentOrderData.cost}`,
+                price: currentOrderData.points, // النقاط المُراد إضافتها عند القبول
+                type: 'إيداع أموال 💳',
+                status: 'معلق ⏳',
+                image: temporaryImgData
+            };
+
+            ordersList.push(newOrder);
+            updateUI();
+            closeModal('deposit-modal');
+            showAlert("📥 تم رفع الإشعار! في انتظار مراجعة المشرف وتأكيد عملية الدفع لتزويدك بالنقاط.");
+        }
+
+        // بناء وعرض الطلبات داخل لوحة تحكم الأدمن
+        function renderAdminOrders() {
+            const listContainer = document.getElementById('admin-orders-list');
+            const countBadge = document.getElementById('orders-count');
+            
+            // تصفية الطلبات المعلقة فقط
+            let pendingOrders = ordersList.filter(o => o.status === 'معلق ⏳');
+            countBadge.innerText = pendingOrders.length;
+
+            if(pendingOrders.length === 0) {
+                listContainer.innerHTML = `<p style="color:#666; text-align:center; padding:20px;">لا توجد طلبات معلقة حالياً بأي قسم...</p>`;
+                return;
+            }
+
+            let html = "";
+            pendingOrders.forEach(order => {
+                html += `
+                    <div class="order-item">
+                        <h4>📌 النوع: ${order.type} - من العميل: [${order.user}]</h4>
+                        <p>📦 <b>الطلب:</b> ${order.product}</p>
+                        <p>📝 <b>البيانات المرفقة:</b> ${order.details}</p>
+                        ${order.image ? `<p>🖼️ <b>صورة إيصال التحويل:</b><br><img src="${order.image}" class="screenshot-preview"></p>` : ''}
+                        <div class="order-actions">
+                            <button class="btn btn-success" onclick="processOrder(${order.id}, 'approve')">✅ موافقة وتأكيد</button>
+                            <button class="btn btn-danger" onclick="processOrder(${order.id}, 'reject')">❌ رفض وإلغاء</button>
+                        </div>
+                    </div>
+                `;
+            });
+            listContainer.innerHTML = html;
+        }
+
+        // تحكم الإدارة: (قبول / رفض) طلبات العملاء تلقائياً
+        function processOrder(orderId, action) {
+            let orderIndex = ordersList.findIndex(o => o.id === orderId);
+            if(orderIndex === -1) return;
+
+            let order = ordersList[orderIndex];
+
+            if(action === 'approve') {
+                order.status = 'مقبول ✅';
+                // إذا كان الطلب إيداع أموال، نقوم بزيادة نقاط العميل فوراً
+                if(order.type === 'إيداع أموال 💳') {
+                    currentUser.balance += order.price;
+                    alert(`✅ رائع! تم قبول الإيداع وزيادة حساب العميل بمقدار +${order.price} نقطة بنجاح.`);
+                } else {
+                    alert(`✅ تم شحن الجواهر بنجاح وتأكيد اكتمال الطلب.`);
+                }
+            } else {
+                order.status = 'مرفوض ❌';
+                // إذا رفضنا طلب شحن ألعاب، نُعيد النقاط للعميل التي سُحبت منه مؤقتاً
+                if(order.type === 'شحن ألعاب 🎮') {
+                    currentUser.balance += order.price;
+                }
+                alert(`⚠️ تم رفض الطلب وإلغاؤه (وإعادة الرصيد المسحوب للعميل إن وجد).`);
+            }
+
+            // إزالة الطلب من العرض بعد معالجته
+            ordersList.splice(orderIndex, 1);
+            updateUI();
+        }
+
+        // تسجيل دخول سريع للعملاء
+        function handleLogin() {
+            const user = document.getElementById('acc-username').value.trim();
+            if(!user) return;
+            currentUser.username = user;
+            currentUser.isAdmin = false; // إعادة ضبط الصلاحية كعضو عادي عند التغيير
+            currentUser.role = "عضو مسجل";
+            updateUI();
+            closeModal('account-modal');
+            showAlert(`🔐 أهلاً بك، تم تسجيل دخولك باسم: ${user}`);
+        }
+
+        // تشغيل أولي وتحديث للبيانات
+        updateUI();
+    </script>
+</body>
+</html>
